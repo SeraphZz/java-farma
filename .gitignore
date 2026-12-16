@@ -1,0 +1,21 @@
+# Ferramentas portateis (nao versionar JDK/Maven baixados)
+tools/
+
+# Dados/artefatos locais de execucao
+mysql-data/
+cp.txt
+*.log
+
+# Java
+target/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
