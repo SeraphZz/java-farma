@@ -57,7 +57,7 @@ src/main/java/com/farmacia/
 ├── security/              # PasswordUtil (BCrypt), Sessao
 ├── controller/            # (reservado)
 ├── view/                  # telas JavaFX (LoginView, MainView, DashboardView, ...)
-└── util/                  # Validacoes, Alertas, SeedInicial
+└── util/                  # Validacoes, Alertas, SeedInicial, SeedDados
 src/main/resources/
 ├── db.properties          # configuracao da conexao MySQL
 ├── db/schema.sql          # script de criacao do banco
@@ -88,37 +88,54 @@ db.user=root
 db.password=root123
 ```
 
+> O datadir do MySQL (`mysql-data/`) e os dados **nao** sao versionados. O banco e
+> recriado a partir do `schema.sql` e dos scripts de seed (ver secao 5).
+
 ---
 
 ## 5. Instalacao e execucao
 
 ### Pre-requisitos
-- JDK 17 
-- Maven 3.9+ 
-- MySQL 8 rodando na porta 3306
+- **JDK 17** instalado e acessivel via `JAVA_HOME` (ou em `C:\Program Files\Java\jdk-17`).
+- **Maven 3.9+** no `PATH` (ou em `tools\apache-maven-3.9.9`).
+- **MySQL 8** rodando em `localhost:3306` (servico oficial `MySQL80` ou instancia portatil).
 
-### Passo a passo
+### Passo a passo (clone limpo)
 
-1. **Subir o MySQL** (instancia portatil, sem administrador):
+1. **Subir o MySQL**:
    ```bat
    start-mysql.bat
    ```
-   (Mantenha esta janela aberta enquanto usa o sistema.)
+   O script tenta iniciar o servico oficial `MySQL80`; se nao houver privilegio de
+   administrador, sobe uma instancia portatil (datadir em `mysql-data\`, criado
+   automaticamente na primeira execucao). Mantenha a janela aberta.
 
-2. **Criar o banco** (uma vez):
+2. **Criar o banco e o usuario dono**:
    ```bat
-   "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -proot123 < src\main\resources\db\schema.sql
+   setup-db.bat
    ```
+   Roda o `schema.sql` e chama `seed-owner.bat` para criar o dono inicial.
 
-3. **Criar o usuario dono inicial** (uma vez):
-   ```bat
-   seed-owner.bat
-   ```
-
-4. **Executar o sistema**:
+3. **Executar o sistema**:
    ```bat
    run.bat
    ```
+
+> Se o MySQL ja estiver rodando como servico (ou em outro host), pule o passo 1 e
+> ajuste o `db.properties` conforme necessario.
+
+### (Opcional) Popular dados ficticios para testes
+
+```bat
+mvn -q compile
+mvn -q dependency:build-classpath "-Dmdep.outputFile=cp.txt"
+set /p DEPS=<cp.txt
+java -cp "target\classes;%DEPS%" com.farmacia.util.SeedDados
+```
+
+Isso cria 10 produtos, 3 funcionarios, 2 gerentes, 3 turnos, 5 categorias,
+3 fornecedores e pedidos de exemplo. **Senha padrao dos usuarios de teste: `123456`**
+(ex.: `maria@farmacia.com` / `123456` — gerente).
 
 ### Credenciais iniciais do usuario dono
 
@@ -155,5 +172,8 @@ db.password=root123
 
 ## 8. Observacoes
 
-- O sistema **nao cria registros ficticios** automaticamente. Apenas o usuario dono inicial e criado pelo `SeedInicial`.
-- Para subir o MySQL como servico oficial do Windows (MySQL80), e necessario privilegio de administrador.
+- O sistema **nao cria registros ficticios** automaticamente. Apenas o usuario dono
+  inicial e criado pelo `SeedInicial`. Os dados de teste do `SeedDados` sao opcionais.
+- O `mysql-data/`, `tools/`, `target/` e `cp.txt` **nao sao versionados** (ver `.gitignore`).
+- Para subir o MySQL como servico oficial do Windows (`MySQL80`), e necessario privilegio de administrador.
+- A versao do banco em `db.properties` deve corresponder a configuracao do seu MySQL local.

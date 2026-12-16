@@ -120,11 +120,10 @@ CREATE TABLE IF NOT EXISTS produtos (
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT uq_produtos_codigo UNIQUE (codigo),
-    CONSTRAINT fk_produtos_categoria FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE SET NULL
+    CONSTRAINT fk_produtos_categoria FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE SET NULL,
+    INDEX idx_produtos_nome (nome),
+    INDEX idx_produtos_validade (data_validade)
 ) ENGINE=InnoDB;
-
-CREATE INDEX idx_produtos_nome ON produtos(nome);
-CREATE INDEX idx_produtos_validade ON produtos(data_validade);
 
 -- ============================================================
 -- PEDIDOS (clientes)
@@ -138,10 +137,9 @@ CREATE TABLE IF NOT EXISTS pedidos (
     valor_total DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     status ENUM('PENDENTE','PROCESSANDO','CONCLUIDO','CANCELADO') NOT NULL DEFAULT 'PENDENTE',
     observacoes TEXT,
-    CONSTRAINT fk_pedidos_funcionario FOREIGN KEY (funcionario_id) REFERENCES funcionarios(id) ON DELETE RESTRICT
+    CONSTRAINT fk_pedidos_funcionario FOREIGN KEY (funcionario_id) REFERENCES funcionarios(id) ON DELETE RESTRICT,
+    INDEX idx_pedidos_data (data_pedido)
 ) ENGINE=InnoDB;
-
-CREATE INDEX idx_pedidos_data ON pedidos(data_pedido);
 
 -- ============================================================
 -- ITENS_PEDIDO
@@ -183,10 +181,9 @@ CREATE TABLE IF NOT EXISTS pedidos_fornecedores (
     valor_total DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     status ENUM('PENDENTE','ENVIADO','RECEBIDO','CANCELADO') NOT NULL DEFAULT 'PENDENTE',
     observacoes TEXT,
-    CONSTRAINT fk_pedforn_fornecedor FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE RESTRICT
+    CONSTRAINT fk_pedforn_fornecedor FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE RESTRICT,
+    INDEX idx_pedforn_data (data_pedido)
 ) ENGINE=InnoDB;
-
-CREATE INDEX idx_pedforn_data ON pedidos_fornecedores(data_pedido);
 
 -- ============================================================
 -- ITENS_PEDIDO_FORNECEDOR
@@ -213,7 +210,6 @@ CREATE TABLE IF NOT EXISTS auditoria (
     entidade_id INT NULL,
     descricao VARCHAR(500),
     data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_auditoria_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL
+    CONSTRAINT fk_auditoria_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL,
+    INDEX idx_auditoria_data (data_hora)
 ) ENGINE=InnoDB;
-
-CREATE INDEX idx_auditoria_data ON auditoria(data_hora);
