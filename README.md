@@ -93,8 +93,8 @@ db.password=root123
 ## 5. Instalacao e execucao
 
 ### Pre-requisitos
-- JDK 17 (este projeto inclui um JDK portatil em `tools/jdk-17.0.2`)
-- Maven 3.9+ (incluido em `tools/apache-maven-3.9.9`)
+- JDK 17 
+- Maven 3.9+ 
 - MySQL 8 rodando na porta 3306
 
 ### Passo a passo
