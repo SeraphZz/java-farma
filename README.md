@@ -97,7 +97,9 @@ db.password=root123
 
 ### Pre-requisitos
 - **JDK 17** instalado e acessivel via `JAVA_HOME` (ou em `C:\Program Files\Java\jdk-17`).
-- **Maven 3.9+** no `PATH` (ou em `tools\apache-maven-3.9.9`).
+- **Maven 3.9+** — **nao e obrigatorio ter o `mvn` instalado**: o projeto inclui o
+  **Maven Wrapper** (`mvnw.cmd`), que baixa o Maven 3.9.9 automaticamente na primeira
+  execucao. Os scripts `.bat` usam o wrapper como fallback caso o `mvn` nao esteja no `PATH`.
 - **MySQL 8** rodando em `localhost:3306` (servico oficial `MySQL80` ou instancia portatil).
 
 ### Passo a passo (clone limpo)
